@@ -4,10 +4,15 @@
 
 The Email DNS collector queries public DNS records and does not require authentication.
 
+`domains` is required. List at least one domain under `config`, or the run
+stops with `domains is required` and exit code 2. The collector does no
+discovery, so list every domain you send mail from, and the parked domains you
+own too.
+
 ```yaml
 collectors:
   email-dns:
-    source: locktivity/epack-collector-email-dns@^0.2
+    source: locktivity/epack-collector-email-dns@^0.3
     config:
       domains:
         - example.com

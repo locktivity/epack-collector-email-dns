@@ -57,20 +57,10 @@ func TestSimulatedDomainsKit(t *testing.T) {
 		Run:           Run,
 		Clock:         simClock,
 		Scenarios:     scenarios,
-		Ignore:        simIgnore(most),
+		Waivers:       kitIgnore(most),
 		Operations:    []string{"dns.mx.lookup", "dns.spf.lookup", "dns.dmarc.lookup", "dns.dkim.lookup"},
 		GapOperations: true,
 	})
-}
-
-// simIgnore keeps the lookup errors of up to n domains out of the value
-// comparison, as kitIgnore does for the kit's domains.
-func simIgnore(n int) map[string][]string {
-	prefixes := []string{"/diagnostics"}
-	for i := range n {
-		prefixes = append(prefixes, fmt.Sprintf("/domains/%d/errors", i))
-	}
-	return map[string][]string{ArtifactPath: prefixes}
 }
 
 // simContractKnown lists the ways the sandbox roster's records are known to

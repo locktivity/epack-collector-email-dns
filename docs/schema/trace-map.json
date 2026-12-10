@@ -163,19 +163,19 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:36"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/handler.go:37"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:41"
+            "line": "internal/collector/handler.go:38"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:51"
+            "line": "internal/collector/handler.go:52"
           }
         ]
       },
@@ -224,19 +224,19 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:36"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/handler.go:37"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:41"
+            "line": "internal/collector/handler.go:38"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:51"
+            "line": "internal/collector/handler.go:52"
           }
         ]
       },
@@ -1361,19 +1361,19 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:36"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/handler.go:37"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:41"
+            "line": "internal/collector/handler.go:38"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:51"
+            "line": "internal/collector/handler.go:52"
           }
         ]
       },
@@ -1511,19 +1511,19 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:36"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/handler.go:37"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:41"
+            "line": "internal/collector/handler.go:38"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:51"
+            "line": "internal/collector/handler.go:52"
           },
           {
             "role": "condition",
@@ -2540,10 +2540,10 @@
     "internal/collector/collector.go:560": "\t\t\tdomainErrors = append(domainErrors, d.Domain+\": \"+err)",
     "internal/collector/collector.go:564": "\tif len(domainErrors) == 0 {",
     "internal/collector/collector.go:569": "\t\tDomainErrors: domainErrors,",
-    "internal/collector/handler.go:36": "\tdomains, err := getStringSlice(ctx.Config(), \"domains\")",
-    "internal/collector/handler.go:37": "\tif err != nil {",
-    "internal/collector/handler.go:41": "\tif len(domains) == 0 {",
-    "internal/collector/handler.go:51": "\t\tDomains:    domains,",
+    "internal/collector/handler.go:37": "\tdomains, err := getStringSlice(ctx.Config(), \"domains\")",
+    "internal/collector/handler.go:38": "\tif err != nil {",
+    "internal/collector/handler.go:42": "\tif len(domains) == 0 {",
+    "internal/collector/handler.go:52": "\t\tDomains:    domains,",
     "internal/dmarc/dmarc.go:114": "\tswitch name {",
     "internal/dmarc/dmarc.go:152": "\tcase \"rua\":",
     "internal/dmarc/dmarc.go:153": "\t\tr.RUA, r.BadRUA = uris(value)",
@@ -2575,5 +2575,93 @@
     "internal/dmarc/dmarc.go:318": "\tif len(hits) == 0 {",
     "internal/dmarc/dmarc.go:319": "\t\treturn Found{Queried: queried}, false, nil",
     "internal/dmarc/dmarc.go:337": "\treturn Found{Record: pick.record, At: pick.name, Queried: queried}, true, nil"
-  }
+  },
+  "suites": [
+    {
+      "name": "email-dns",
+      "operations": [
+        "dns.dkim.lookup",
+        "dns.dmarc.lookup",
+        "dns.mx.lookup",
+        "dns.spf.lookup"
+      ],
+      "scenarios": 5,
+      "recordings": 1,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /diagnostics",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/0/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/1/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/2/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/3/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        }
+      ]
+    },
+    {
+      "name": "email-dns-simulated",
+      "operations": [
+        "dns.dkim.lookup",
+        "dns.dmarc.lookup",
+        "dns.mx.lookup",
+        "dns.spf.lookup"
+      ],
+      "scenarios": 2,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /diagnostics",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/0/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/1/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/2/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/email-dns.email-dns.json /domains/3/errors",
+          "reason": "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+          "expires": "2027-12-10"
+        }
+      ]
+    }
+  ]
 }

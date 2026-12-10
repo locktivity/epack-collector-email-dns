@@ -23,6 +23,7 @@ func Spec(version, commit string) componentsdk.CollectorSpec {
 		Description: "Collects email DNS security posture (MX, SPF, DMARC, DKIM)",
 		Methods:     schema.Methods(),
 		TraceMap:    schema.TraceMap,
+		Levels:      schema.Levels,
 		Timeout:     30 * time.Minute,
 		Writes:      []string{ArtifactSchema},
 	}

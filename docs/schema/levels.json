@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "For each domain, the MX, SPF, DMARC, and DKIM records found in public DNS, and whether its DMARC policy is enforced and has reporting. A summary counts the domains with each record and says whether every domain is enforced.",
+    "access": []
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "The same as trust. The collector writes the same output at every level.",
+    "access": []
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "The same as trust. The collector writes the same output at every level.",
+    "access": []
+  }
+}

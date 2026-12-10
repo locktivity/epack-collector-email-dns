@@ -21,14 +21,23 @@ const noDKIMIssue = "No DKIM records found for common selectors (custom selector
 // only at the audit level and above.
 var kitAudit = map[string]any{"level": "audit"}
 
-// kitIgnore keeps the lookup errors readers parse out of the value
-// comparison: a failed lookup adds one by design.
-func kitIgnore() map[string][]string {
-	prefixes := []string{"/diagnostics"}
-	for i := range kitDomains {
-		prefixes = append(prefixes, fmt.Sprintf("/domains/%d/errors", i))
+// kitIgnore keeps the diagnostics and the lookup errors of up to n domains
+// out of the value comparison: a failed lookup adds one by design.
+func kitIgnore(n int) []collectortest.Waiver {
+	subjects := []string{ArtifactPath + " /diagnostics"}
+	for i := range n {
+		subjects = append(subjects, fmt.Sprintf("%s /domains/%d/errors", ArtifactPath, i))
 	}
-	return map[string][]string{ArtifactPath: prefixes}
+	waivers := make([]collectortest.Waiver, 0, len(subjects))
+	for _, subject := range subjects {
+		waivers = append(waivers, collectortest.Waiver{
+			Check:   collectortest.WaiveIgnore,
+			Subject: subject,
+			Reason:  "A failed lookup adds an error that readers parse, so a fault changes the errors and diagnostics as it should, with no gap.",
+			Expires: "2027-12-10",
+		})
+	}
+	return waivers
 }
 
 func TestCollectorKit(t *testing.T) {
@@ -231,7 +240,7 @@ func TestCollectorKit(t *testing.T) {
 				},
 			},
 		}, kitRecordings(t, "email-dns")...),
-		Ignore:        kitIgnore(),
+		Waivers:       kitIgnore(len(kitDomains)),
 		Operations:    []string{"dns.mx.lookup", "dns.spf.lookup", "dns.dmarc.lookup", "dns.dkim.lookup"},
 		GapOperations: true,
 	})

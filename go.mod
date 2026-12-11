@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.5
 
 require (
-	github.com/locktivity/epack v0.14.1
+	github.com/locktivity/epack v0.14.2
 	golang.org/x/net v0.64.0
 )
 

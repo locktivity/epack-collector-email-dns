@@ -26,12 +26,15 @@ build-all:
 	CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY_NAME)-darwin-amd64 $(MAIN)
 	CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY_NAME)-darwin-arm64 $(MAIN)
 
-# Runs the unit tests and the collectortest suite. A kit that runs past Go's
-# default under the race detector raises this and test-timeout in
+# Runs the unit tests and the full collectortest suite, then runs them again
+# under the race detector with -short, where the suite makes only the
+# scenarios and a sample of faults, as CI's test and test-race jobs do. A kit
+# that runs past Go's default raises this and test-timeout in
 # .github/workflows/ci.yaml together.
 TEST_TIMEOUT ?= 10m
 test:
-	go test -race -v -timeout $(TEST_TIMEOUT) ./...
+	go test -timeout $(TEST_TIMEOUT) ./...
+	go test -race -short -timeout $(TEST_TIMEOUT) ./...
 
 # The golangci-lint version collector-ci.yaml defaults to, built by go run
 # under the toolchain above, so there is no install script and no binary to
